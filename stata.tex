@@ -198,7 +198,7 @@
 \[
 A\in\mathcal{A}
 \Longrightarrow
-\overline{A}\in\mathcal{A},
+\overline{A}\in\mathcal{A}
 \]
 
 и для любой последовательности множеств $(A_k)_{k=1}^{\infty}$ из $\mathcal{A}$
@@ -282,17 +282,17 @@ A\cap\overline{B}
 Отображение
 
 \[
-P:\mathcal{A}\to\mathbb{R}
+P:\mathcal{A}\to[0,1]
 \]
 
 называется \textbf{вероятностью}, если:
 
 \[
-P(A)\geq0;
+P(A)\geq0
 \]
 
 \[
-P(\Omega)=1;
+P(\Omega)=1
 \]
 
 и для попарно несовместных событий $A_k\in\mathcal{A}$
@@ -322,11 +322,11 @@ P\left(
 
 \[
 \Omega=\{\omega_k\}_{k=1}^{N},
-\qquad N\leq\infty,
+\qquad N\leq\infty
 \]
 
 \[
-\mathcal{A}=2^\Omega,
+\mathcal{A}=2^\Omega
 \]
 
 \[
@@ -334,7 +334,7 @@ P(\{\omega_k\})
 =
 P(\omega_k)
 =
-p_k\in[0,1],
+p_k\in[0,1]
 \]
 
 \[
@@ -344,7 +344,7 @@ p_k\in[0,1],
 Если
 
 \[
-A=\{\omega_{i_j}\}_{j=1}^{m},
+A=\{\omega_{i_j}\}_{j=1}^{m}
 \]
 
 то
@@ -363,7 +363,7 @@ P(A)
 2) Классическая вероятностная модель:
 
 \[
-\Omega=\{\omega_1,\ldots,\omega_N\},
+\Omega=\{\omega_1,\ldots,\omega_N\}
 \]
 
 \[
@@ -388,7 +388,7 @@ P(A)=\frac{|A|}{N}
 Если вероятность появления $1$ равна $p$, а вероятность появления $0$ равна
 
 \[
-q=1-p,
+q=1-p
 \]
 
 то для последовательности, содержащей $k$ единиц и $n-k$ нулей:
@@ -448,7 +448,7 @@ $\mathcal{A}$ не всегда равно $2^\Omega$, так как сущес�
 \[
 A\in\mathbf{A}
 \Longrightarrow
-\overline{A}\in\mathbf{A},
+\overline{A}\in\mathbf{A}
 \]
 
 и
@@ -567,7 +567,7 @@ P\left(
 Тогда существует единственная вероятность
 
 \[
-Q:\sigma(\mathcal{A})\to\mathbb{R},
+Q:\sigma(\mathcal{A})\to[0,1]
 \]
 
 продолжающая $P$:
@@ -646,7 +646,7 @@ P(A)+P(B\setminus A)
 Так как
 
 \[
-P(B\setminus A)\geq0,
+P(B\setminus A)\geq0
 \]
 
 то
@@ -662,7 +662,7 @@ P(B)\geq P(A)
 Так как
 
 \[
-A\subset\Omega,
+A\subset\Omega
 \]
 
 по первому свойству получаем
@@ -674,7 +674,7 @@ P(A)\leq P(\Omega)
 Но
 
 \[
-P(\Omega)=1,
+P(\Omega)=1
 \]
 
 следовательно,
@@ -690,7 +690,7 @@ P(A)\leq1
 Так как
 
 \[
-\Omega=A\sqcup\overline{A},
+\Omega=A\sqcup\overline{A}
 \]
 
 то по свойству аддитивности вероятности
@@ -704,13 +704,13 @@ P(A)+P(\overline{A})
 Так как
 
 \[
-P(\Omega)=1,
+P(\Omega)=1
 \]
 
 получаем
 
 \[
-1=P(A)+P(\overline{A}),
+1=P(A)+P(\overline{A})
 \]
 
 откуда
@@ -744,7 +744,7 @@ P(A\cap B)
 \[
 A\cup B
 =
-A\sqcup(B\setminus(A\cap B)),
+A\sqcup(B\setminus(A\cap B))
 \]
 
 поэтому
@@ -778,7 +778,7 @@ P(A)+P(B)-P(A\cap B)
 Так как
 
 \[
-\emptyset=\Omega\setminus\Omega,
+\emptyset=\Omega\setminus\Omega
 \]
 
 то
@@ -798,7 +798,7 @@ P(\Omega)+P(\emptyset)
 Так как
 
 \[
-P(\Omega)=1,
+P(\Omega)=1
 \]
 
 получаем
@@ -814,7 +814,7 @@ P(\emptyset)=0
 Положим
 
 \[
-B_1=A_1,
+B_1=A_1
 \]
 
 а для $k\geq2$
@@ -853,7 +853,7 @@ P\left(
 Так как
 
 \[
-P(B_k)\leq P(A_k),
+P(B_k)\leq P(A_k)
 \]
 
 то
@@ -927,7 +927,7 @@ P(B_k)\to P(B)
 
 Так как
 \[
-P(B_k)=1-P(A_k),\qquad P(B)=1-P(A),
+P(B_k)=1-P(A_k),\qquad P(B)=1-P(A)
 \]
 получаем
 \[
@@ -961,7 +961,7 @@ P(C_k)\to P(C)
 
 Так как
 \[
-P(C_k)=P(B_1)-P(B_k),
+P(C_k)=P(B_1)-P(B_k)
 \]
 то
 \[
@@ -1093,7 +1093,7 @@ E_k=E_0+r_k,
 
 \textbf{Случайной величиной} называется отображение
 \[
-X:\Omega\to\mathbb{R},
+X:\Omega\to\mathbb{R}
 \]
 такое, что
 \[
@@ -1147,7 +1147,7 @@ X,Y,U,W,\ldots
 
 Пусть
 \[
-\Omega=\{\text{орёл},\text{решка},\text{ребро}\},
+\Omega=\{\text{орёл},\text{решка},\text{ребро}\}
 \]
 причём
 \[
@@ -1160,7 +1160,7 @@ P(\text{ребро})=0
 \[
 X(\text{орёл})=0,\qquad
 X(\text{решка})=1,\qquad
-X(\text{ребро})=9982026,
+X(\text{ребро})=9982026
 \]
 \[
 Y(\text{решка})=0,\qquad
@@ -1170,7 +1170,7 @@ Y(\text{ребро})=9982026
 
 Тогда
 \[
-P(X=0)=\frac12=P(Y=1),
+P(X=0)=\frac12=P(Y=1)
 \]
 \[
 P(X=1)=\frac12=P(Y=0)
@@ -1178,7 +1178,7 @@ P(X=1)=\frac12=P(Y=0)
 
 Следовательно,
 \[
-P_X=P_Y,
+P_X=P_Y
 \]
 то есть
 \[
@@ -1189,7 +1189,7 @@ X\overset{d}{=}Y
 \[
 P(X=Y)=0,
 \qquad
-P(X\neq Y)=1,
+P(X\neq Y)=1
 \]
 то есть $X$ и $Y$ почти наверное не равны.
 
@@ -1197,7 +1197,7 @@ P(X\neq Y)=1,
 
 Рассмотрим модель геометрической вероятности
 \[
-([0,1],\mathcal{A},P),
+([0,1],\mathcal{A},P)
 \]
 где
 \[
@@ -1235,7 +1235,7 @@ P(a\leq X\leq b)
 
 \textbf{Функцией распределения} случайной величины $X$ называется функция
 \[
-F_X:\mathbb{R}\to\mathbb{R},
+F_X:\mathbb{R}\to[0,1]
 \]
 задаваемая равенством
 \[
@@ -1292,7 +1292,7 @@ P(X\leq t)
 \[
 P_X((-\infty,t_1])
 \leq
-P_X((-\infty,t_2]),
+P_X((-\infty,t_2])
 \]
 то есть
 \[
@@ -1413,7 +1413,7 @@ P_X(B_n)\longrightarrow P_X(\emptyset)=0
 
 Следовательно,
 \[
-F(t+t_n)-F(t)\longrightarrow0,
+F(t+t_n)-F(t)\longrightarrow0
 \]
 а значит,
 \[
@@ -1430,7 +1430,7 @@ F(t+t_n)\longrightarrow F(t)
 \[
 \{X\leq b\}
 =
-\{X\leq a\}\sqcup\{a<X\leq b\},
+\{X\leq a\}\sqcup\{a<X\leq b\}
 \]
 то
 \[
@@ -1626,7 +1626,7 @@ X\sim \operatorname{Bin}(n,p),
 \qquad
 p\in(0,1),
 \qquad
-q=1-p,
+q=1-p
 \]
 где $n$ --- количество испытаний, а $X$ --- количество успехов.
 
@@ -1729,7 +1729,7 @@ C_n^k p_n^k(1-p_n)^{n-k}
 
 Так как
 \[
-p_n=\frac{\lambda}{n}+o\left(\frac1n\right),
+p_n=\frac{\lambda}{n}+o\left(\frac1n\right)
 \]
 то при фиксированном $k$
 \[
@@ -1761,7 +1761,7 @@ e^{-\lambda}\frac{\lambda^k}{k!}
 
 Пусть
 \[
-X\sim HG(m,n,k),
+X\sim HG(m,n,k)
 \]
 где $m$ --- общее количество деталей в корзине, $n$ --- количество ``хороших'' деталей, $k$ --- количество выбираемых без возвращения деталей.
 
@@ -1778,7 +1778,7 @@ m\to\infty,
 \qquad
 n\to\infty,
 \qquad
-\frac{n}{m}\to p,
+\frac{n}{m}\to p
 \]
 то
 \[
@@ -1786,7 +1786,7 @@ n\to\infty,
 \longrightarrow
 C_k^j p^j q^{\,k-j},
 \qquad
-q=1-p,
+q=1-p
 \]
 то есть в пределе получаем биномиальное распределение.
 
@@ -5535,21 +5535,20 @@ p(|g(X_n) - g(X)| < \varepsilon) \geq P(|X_n - X| < \varepsilon) \longrightarrow
 \begin{proofbox}{свойства 6}
 Пусть $F_{g(X)}$ --- функция распределения случайной величины $g(X)$ и
 \[
-t\in C(F_{g(X)}).
+t\in C(F_{g(X)})
 \]
 Рассмотрим множество
 \[
-A_t=\{x\in\mathbb{R}:g(x)\leq t\}.
 \]
 Так как $g$ непрерывна, граница этого множества может содержать только точки $x$, для которых $g(x)=t$. Поэтому
 \[
 P(X\in\partial A_t)
 \leq
-P(g(X)=t).
+P(g(X)=t)
 \]
 Поскольку $t$ является точкой непрерывности $F_{g(X)}$,
 \[
-P(g(X)=t)=0.
+P(g(X)=t)=0
 \]
 Следовательно, $A_t$ является множеством непрерывности распределения $X$.
 
@@ -6277,7 +6276,29 @@ f_{X_n}(t)\xrightarrow[n\to\infty]{}f_X(t)
 
 \end{theorem}
 
-\begin{theorem}{- Закон больших чисел для независимых одинаково распределённых случайных величин}
+\begin{proofbox}{непрерывности Леви}
+Если $X_n\xrightarrow{d}X$, то для каждого $t\in\mathbb{R}$ сходимость ожиданий ограниченной непрерывной функции $x\mapsto e^{itx}$ даёт $f_{X_n}(t)\to f_X(t)$.
+
+Докажем обратное. Зафиксируем $\varepsilon>0$ и возьмём стандартную нормальную величину $Z$, независимую от рассматриваемых величин. У $X_n+\varepsilon Z$ и $X+\varepsilon Z$ существуют плотности
+\[
+p_{n,\varepsilon}(x)=\frac{1}{2\pi}\int_{\mathbb{R}}e^{-itx}f_{X_n}(t)e^{-\varepsilon^2t^2/2}\,dt
+\]
+и аналогичная формула для $p_{\varepsilon}$. По теореме о мажорируемой сходимости $p_{n,\varepsilon}(x)\to p_{\varepsilon}(x)$ для каждого $x$. Так как это плотности вероятностных распределений, теорема Шеффе даёт
+\[
+\int_{\mathbb{R}}|p_{n,\varepsilon}(x)-p_{\varepsilon}(x)|\,dx\to0
+\]
+Значит, при фиксированном $\varepsilon$ имеем $X_n+\varepsilon Z\xrightarrow{d}X+\varepsilon Z$.
+
+Для любой ограниченной липшицевой функции $g$ с константой Липшица $L$:
+\[
+\left|\mathbb{E}g(X_n)-\mathbb{E}g(X)\right|
+\leq 2L\varepsilon\mathbb{E}|Z|
++\left|\mathbb{E}g(X_n+\varepsilon Z)-\mathbb{E}g(X+\varepsilon Z)\right|
+\]
+Сначала переходя к верхнему пределу при $n\to\infty$, а затем устремляя $\varepsilon$ к нулю, получаем сходимость ожиданий всех ограниченных липшицевых функций. Это равносильно слабой сходимости $X_n\xrightarrow{d}X$.
+\end{proofbox}
+
+\begin{theorem}{Закон больших чисел для независимых одинаково распределённых случайных величин}
 
 Пусть $X_1,X_2,\ldots$ --- независимые одинаково распределённые случайные величины и
 \[
@@ -7555,5 +7576,1058 @@ S_*^2
 \end{example}
 
 \newpage
+
+\subsection{Метод максимального правдоподобия для мультиномиального распределения}
+
+Пусть выборка имеет длину $n$ и принимает значения из множества
+\[
+\{1,\ldots,m\}
+\]
+с вероятностями $p_1,\ldots,p_m$, где
+\[
+p_1+\cdots+p_m=1.
+\]
+
+Пусть $J_i$ — количество элементов выборки, равных $i$.
+
+Тогда функция правдоподобия имеет вид
+\[
+L(p)=p_1^{J_1}p_2^{J_2}\cdots p_m^{J_m}.
+\]
+
+Логарифм правдоподобия:
+\[
+\ln L(p)
+=
+J_1\ln p_1+\cdots+J_m\ln p_m.
+\]
+
+Так как
+\[
+p_m=1-p_1-\cdots-p_{m-1},
+\]
+то для $1\leq i\leq m-1$:
+\[
+\frac{\partial\ln L(p)}{\partial p_i}
+=
+\frac{J_i}{p_i}
+-
+\frac{J_m}{1-p_1-\cdots-p_{m-1}}.
+\]
+
+Приравнивая производную к нулю, получаем
+\[
+\frac{J_i}{\widehat p_i}
+=
+\frac{J_m}{\widehat p_m}.
+\]
+
+Следовательно,
+\[
+J_i\widehat p_m=J_m\widehat p_i,
+\qquad
+1\leq i\leq m-1.
+\]
+
+Суммируя по $i$, имеем
+\[
+\widehat p_m
+\sum_{i=1}^{m-1}J_i
+=
+J_m\sum_{i=1}^{m-1}\widehat p_i.
+\]
+
+Поскольку
+\[
+\sum_{i=1}^{m-1}J_i=n-J_m,
+\qquad
+\sum_{i=1}^{m-1}\widehat p_i=1-\widehat p_m,
+\]
+получаем
+\[
+\widehat p_m(n-J_m)
+=
+J_m(1-\widehat p_m).
+\]
+
+Отсюда
+\[
+n\widehat p_m=J_m
+\quad\Longrightarrow\quad
+\boxed{\widehat p_m=\frac{J_m}{n}}.
+\]
+
+Аналогично
+\[
+\boxed{
+\widehat p_i=\frac{J_i}{n},
+\qquad i=1,\ldots,m.
+}
+\]
+
+\newpage
+
+\section{Информация Фишера}
+
+Пусть $X_1,\ldots,X_n \sim F_\theta$, где $\theta \in \Theta \subset \mathbb{R}$, причём $\Theta$ — открытое множество.
+
+Если $\theta_1 \neq \theta_2$, то $F_{\theta_1} \neq F_{\theta_2}$.
+
+Предположим, что носитель распределения $\operatorname{supp}(p_\theta)$ не зависит от $\theta$.
+
+Также предположим выполнение условий регулярности:
+\[
+\frac{\partial}{\partial \theta}
+\int_{\mathbb{R}} L(x;\theta)\,dx
+=
+\int_{\mathbb{R}}
+\frac{\partial}{\partial \theta}L(x;\theta)\,dx,
+\]
+\[
+\mathbb{E}_\theta
+\left(
+\frac{\partial \ln L(X;\theta)}{\partial \theta}
+\right)^2 < \infty.
+\]
+
+\begin{definition}
+\textbf{Вкладом выборки} называется величина
+\[
+V(X;\theta)
+=
+\frac{\partial}{\partial \theta}
+\ln L(X;\theta).
+\]
+
+\textbf{Информация Фишера} определяется как
+\[
+I(\theta)=\operatorname{Var}_\theta V(X;\theta).
+\]
+\end{definition}
+
+Найдём математическое ожидание вклада выборки.
+
+Из условия нормировки плотности:
+\[
+1=\int_{\mathbb{R}}L(x;\theta)\,dx.
+\]
+
+Дифференцируя по $\theta$, получаем
+\[
+0=
+\frac{\partial}{\partial\theta}
+\int_{\mathbb{R}}L(x;\theta)\,dx
+=
+\int_{\mathbb{R}}
+\frac{\partial L(x;\theta)}{\partial\theta}\,dx.
+\]
+
+Так как
+\[
+\frac{\partial L}{\partial\theta}
+=
+\frac{\partial\ln L}{\partial\theta}\cdot L,
+\]
+то
+\[
+0=
+\int_{\mathbb{R}}
+V(x;\theta)L(x;\theta)\,dx
+=
+\mathbb{E}_\theta V(X;\theta).
+\]
+
+Следовательно,
+\[
+\boxed{\mathbb{E}_\theta V(X;\theta)=0}.
+\]
+
+Поэтому
+\[
+I(\theta)
+=
+\mathbb{E}_\theta V^2(X;\theta)
+-
+\left(\mathbb{E}_\theta V(X;\theta)\right)^2
+=
+\mathbb{E}_\theta V^2(X;\theta)<\infty.
+\]
+
+Для независимых наблюдений
+\[
+V(X;\theta)
+=
+\sum_{k=1}^{n}
+\frac{\partial}{\partial\theta}
+\ln p(X_k;\theta)
+\]
+
+Так как $X_1,\ldots,X_n$ независимы, то
+\[
+I(\theta)
+=
+\sum_{k=1}^{n}
+\operatorname{Var}_\theta
+\left(
+\frac{\partial}{\partial\theta}
+\ln p(X_k;\theta)
+\right)
+=
+n\,i(\theta)
+\]
+где $i(\theta)$ — информация Фишера для одного наблюдения.
+
+\begin{definition}
+\textbf{Информация Фишера для одного наблюдения}:
+\[
+i(\theta)
+=
+\operatorname{Var}_\theta
+\left(
+\frac{\partial}{\partial\theta}
+\ln p(X_1;\theta)
+\right)
+\]
+
+Поскольку математическое ожидание вклада равно нулю,
+\[
+i(\theta)
+=
+\mathbb{E}_\theta
+\left(
+\frac{\partial}{\partial\theta}
+\ln p(X_1;\theta)
+\right)^2
+\]
+\end{definition}
+
+Получим ещё одно представление информации Фишера.
+
+Имеем
+\[
+0=
+\int_{\mathbb{R}}
+\frac{\partial}{\partial\theta}
+\ln p(x;\theta)\,
+p(x;\theta)\,dx
+\]
+
+Дифференцируя по $\theta$, получаем
+\[
+\begin{aligned}
+0
+&=
+\int_{\mathbb{R}}
+\frac{\partial^2}{\partial\theta^2}
+\ln p(x;\theta)\,
+p(x;\theta)\,dx
+\\
+&\quad+
+\int_{\mathbb{R}}
+\frac{\partial}{\partial\theta}
+\ln p(x;\theta)\,
+\frac{\partial p(x;\theta)}{\partial\theta}\,dx
+\end{aligned}
+\]
+
+Учитывая, что
+\[
+\frac{\partial p(x;\theta)}{\partial\theta}
+=
+p(x;\theta)
+\frac{\partial}{\partial\theta}
+\ln p(x;\theta)
+\]
+получаем
+\[
+\begin{aligned}
+0
+&=
+\mathbb{E}_\theta
+\frac{\partial^2}{\partial\theta^2}
+\ln p(X_1;\theta)
+\\
+&\quad+
+\mathbb{E}_\theta
+\left(
+\frac{\partial}{\partial\theta}
+\ln p(X_1;\theta)
+\right)^2
+\end{aligned}
+\]
+
+Следовательно,
+\[
+\boxed{
+i(\theta)
+=
+-\mathbb{E}_\theta
+\frac{\partial^2}{\partial\theta^2}
+\ln p(X_1;\theta)
+}
+\]
+
+\begin{theorem}{Неравенство Рао--Крамера}
+Пусть выполнены условия регулярности, $T(X)$ — несмещённая оценка функции $\tau(\theta)$, причём $\tau(\theta)$ — гладкая функция.
+
+Тогда
+\[
+\operatorname{Var}_\theta T(X)
+\geq
+\frac{[\tau'(\theta)]^2}{n\,i(\theta)}
+\]
+\end{theorem}
+
+\begin{proofbox}{}
+Так как $T(X)$ — несмещённая оценка $\tau(\theta)$, то
+\[
+\tau(\theta)
+=
+\mathbb{E}_\theta T(X)
+=
+\int_{\mathbb{R}^n}
+T(x)L(x;\theta)\,dx
+\]
+
+Дифференцируя по $\theta$, получаем
+\[
+\begin{aligned}
+\tau'(\theta)
+&=
+\int_{\mathbb{R}^n}
+T(x)\frac{\partial L(x;\theta)}{\partial\theta}\,dx
+\\
+&=
+\int_{\mathbb{R}^n}
+T(x)
+\frac{\partial\ln L(x;\theta)}{\partial\theta}
+L(x;\theta)\,dx
+\\
+&=
+\mathbb{E}_\theta
+\bigl(V(X;\theta)T(X)\bigr)
+\end{aligned}
+\]
+
+Поскольку $\mathbb{E}_\theta V(X;\theta)=0$, имеем
+\[
+\begin{aligned}
+\tau'(\theta)
+&=
+\mathbb{E}_\theta(V(X;\theta)T(X))
+\\
+&\quad-
+\mathbb{E}_\theta V(X;\theta)
+\cdot\mathbb{E}_\theta T(X)
+\\
+&=
+\operatorname{cov}_\theta(V(X;\theta),T(X))
+\end{aligned}
+\]
+
+По неравенству Коши--Буняковского:
+\[
+\begin{aligned}
+[\tau'(\theta)]^2
+&=
+\operatorname{cov}_\theta^2(V(X;\theta),T(X))
+\\
+&\leq
+\operatorname{Var}_\theta T(X)
+\cdot
+\operatorname{Var}_\theta V(X;\theta)
+\\
+&=
+\operatorname{Var}_\theta T(X)\cdot I(\theta)
+\end{aligned}
+\]
+
+Так как $I(\theta)=n\,i(\theta)$, то
+\[
+\operatorname{Var}_\theta T(X)
+\geq
+\frac{[\tau'(\theta)]^2}{n\,i(\theta)}
+\]
+\end{proofbox}
+
+\begin{note}
+1) Если оценка $T(X)$ имеет смещение
+\[
+b(\theta)=\mathbb{E}_\theta T(X)-\tau(\theta)
+\]
+то
+\[
+\operatorname{Var}_\theta T(X)
+\geq
+\frac{[\tau'(\theta)+b'(\theta)]^2}{n\,i(\theta)}
+\]
+
+\bigskip
+
+2) Равенство в неравенстве Рао--Крамера достигается тогда и только тогда, когда
+\[
+T(X)=a(\theta)V(X;\theta)+b(\theta)
+\]
+почти наверное.
+
+Из несмещённости оценки следует
+\[
+\mathbb{E}_\theta T(X)=b(\theta)=\tau(\theta)
+\]
+
+\bigskip
+
+3) Если существует несмещённая оценка $T(X)$ с минимальной дисперсией, достигающая границы Рао--Крамера, то она является оценкой минимальной дисперсии среди всех несмещённых оценок, удовлетворяющих условиям теоремы.
+
+\bigskip
+
+4) Многомерный случай
+
+Пусть $\theta\in\mathbb{R}^d$ и
+\[
+\tau:\mathbb{R}^d\to\mathbb{R}
+\]
+
+Тогда многомерное неравенство Рао--Крамера имеет вид
+\[
+\operatorname{Var}_\theta T(X)
+\geq
+\frac{1}{n}
+\nabla\tau(\theta)^{\mathsf T}
+i(\theta)^{-1}
+\nabla\tau(\theta)
+\]
+где $i(\theta)$ — информационная матрица Фишера для одного наблюдения.
+
+Её элементы определяются формулой
+\[
+i_{jk}(\theta)
+=
+-\mathbb{E}_\theta
+\frac{\partial^2\ln p(X_1;\theta)}
+{\partial\theta_j\partial\theta_k}
+\]
+
+\end{note}
+
+\begin{example}
+Пусть
+\[
+X_1,\ldots,X_n\sim\mathcal{N}(\mu,\sigma^2),
+\qquad b=\sigma^2
+\]
+
+Плотность одного наблюдения:
+\[
+p(x;\mu,b)
+=
+\frac{1}{\sqrt{2\pi b}}
+\exp\left(-\frac{(x-\mu)^2}{2b}\right)
+\]
+
+Логарифм плотности:
+\[
+\ln p(x;\mu,b)
+=
+-\frac12\ln(2\pi)
+-\frac12\ln b
+-\frac{(x-\mu)^2}{2b}
+\]
+
+Найдём первые производные:
+\[
+\frac{\partial\ln p}{\partial\mu}
+=
+\frac{x-\mu}{b}
+\]
+\[
+\frac{\partial\ln p}{\partial b}
+=
+-\frac{1}{2b}
++
+\frac{(x-\mu)^2}{2b^2}
+\]
+
+Вторые производные:
+\[
+\frac{\partial^2\ln p}{\partial\mu^2}
+=
+-\frac1b
+\]
+\[
+\frac{\partial^2\ln p}{\partial\mu\partial b}
+=
+-\frac{x-\mu}{b^2}
+\]
+\[
+\frac{\partial^2\ln p}{\partial b^2}
+=
+\frac{1}{2b^2}
+-
+\frac{(x-\mu)^2}{b^3}
+\]
+
+Информационная матрица Фишера:
+\[
+\begin{aligned}
+i(\mu,b)
+&=
+-\mathbb{E}_{\mu,b}
+\begin{pmatrix}
+-\dfrac1b & -\dfrac{X-\mu}{b^2}
+\\[6pt]
+-\dfrac{X-\mu}{b^2}
+&
+\dfrac{1}{2b^2}
+-\dfrac{(X-\mu)^2}{b^3}
+\end{pmatrix}
+\\[6pt]
+&=
+\begin{pmatrix}
+\dfrac1b & 0
+\\[6pt]
+0 & \dfrac{1}{2b^2}
+\end{pmatrix}
+\end{aligned}
+\]
+
+Пусть $\tau(\mu,b)=\mu$. Тогда
+\[
+\nabla\tau(\mu,b)
+=
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+\]
+
+По неравенству Рао--Крамера:
+\[
+\begin{aligned}
+\operatorname{Var}T(X)
+&\geq
+\frac1n
+\begin{pmatrix}
+1&0
+\end{pmatrix}
+\begin{pmatrix}
+b&0\\
+0&2b^2
+\end{pmatrix}
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
+\\
+&=\frac bn
+=\frac{\sigma^2}{n}
+\end{aligned}
+\]
+
+Так как
+\[
+\widehat{\mu}_{\mathrm{MLE}}=\overline X,
+\qquad
+\operatorname{Var}\overline X=\frac{\sigma^2}{n}
+\]
+то оценка $\overline X$ достигает границы Рао--Крамера.
+\end{example}
+
+\newpage
+
+\section{Асимптотические свойства оценок максимального правдоподобия}
+
+\begin{theorem}{об асимптотических свойствах оценки максимального правдоподобия}
+Пусть $\widehat{\theta}_{\mathrm{MLE}}$ — оценка максимального правдоподобия.
+
+Предположим, что выполнены условия регулярности.
+
+\begin{enumerate}
+\item Если модель регулярна, то оценка максимального правдоподобия является состоятельной:
+\[
+\widehat{\theta}_{\mathrm{MLE}}
+\xrightarrow{\mathbb{P}}\theta.
+\]
+
+\item Если модель регулярна и
+\[
+\mathbb{E}_\theta
+\left|
+\frac{\partial^3\ln p(X_1;\theta)}
+{\partial\theta_i\partial\theta_j\partial\theta_k}
+\right|
+\leq
+\mathbb{E}_\theta M(X_1)<\infty,
+\]
+то
+\[
+\sqrt n
+\left(\widehat{\theta}_{\mathrm{MLE}}-\theta\right)
+\xrightarrow{d}
+\mathcal{N}\left(0,i(\theta)^{-1}\right)
+\]
+
+\item По дельта-методу:
+\[
+\sqrt n
+\left(
+\tau(\widehat{\theta}_{\mathrm{MLE}})
+-
+\tau(\theta)
+\right)
+\xrightarrow{d}
+\mathcal{N}(0,\delta^2),
+\]
+где
+\[
+\delta^2
+=
+\nabla\tau(\theta)
+i(\theta)^{-1}
+\nabla\tau(\theta)^{\mathsf T}
+\]
+
+Если $\delta^2(\theta)$ непрерывна, то
+\[
+\sqrt n\,
+\frac{
+\tau(\widehat{\theta}_{\mathrm{MLE}})
+-
+\tau(\theta)
+}{
+\delta(\widehat{\theta}_{\mathrm{MLE}})
+}
+\xrightarrow{d}
+\mathcal{N}(0,1).
+\]
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proofbox}
+\textbf{Идея доказательства пункта 1}
+
+\[
+\frac{1}{n}\sum_{k=1}^{n}
+\frac{\partial \ln p(X_k;\widehat{\theta}_{\mathrm{MLE}})}
+{\partial\theta}=0.
+\]
+
+По ЗБЧ и свойствам сходимости
+\[
+\mathbb{E}V(X;\widehat{\theta}_{\infty})
+=0
+=\mathbb{E}V(X;\theta)
+\Longrightarrow
+\widehat{\theta}_{\infty}=\theta.
+\]
+
+\textbf{Доказательство пункта 2}
+
+Пусть $\dim\theta=1$.
+
+\[
+\begin{aligned}
+V(X;\widehat{\theta}_{\mathrm{MLE}})
+&=V(X;\theta)
++V'(X;\theta)(\widehat{\theta}_{\mathrm{MLE}}-\theta)\\
+&\quad+\frac{V''(X;\widetilde{\theta})}{2}
+(\widehat{\theta}_{\mathrm{MLE}}-\theta)^2.
+\end{aligned}
+\]
+
+\[
+0=V(X;\theta)
++(\widehat{\theta}_{\mathrm{MLE}}-\theta)
+\left(
+V'(X;\theta)
++\frac{V''(X;\widetilde{\theta})}{2}
+(\widehat{\theta}_{\mathrm{MLE}}-\theta)
+\right).
+\]
+
+\[
+\sqrt{n}(\widehat{\theta}_{\mathrm{MLE}}-\theta)
+=
+-\frac{\sqrt{n}\,\overline{V(X;\theta)}}
+{\overline{V'(X;\theta)}
++\dfrac{\overline{V''(X;\widetilde{\theta})}}{2}
+(\widehat{\theta}_{\mathrm{MLE}}-\theta)}.
+\]
+
+По ЦПТ:
+\[
+\sqrt{n}\,\overline{V(X;\theta)}
+\xrightarrow{d}\mathcal{N}(0;i(\theta)).
+\]
+
+\[
+\widehat{\theta}_{\mathrm{MLE}}-\theta
+\xrightarrow{\mathbb{P}}0.
+\]
+
+По ЗБЧ:
+\[
+\overline{V'(X;\theta)}
+\xrightarrow{\mathbb{P}}-i(\theta).
+\]
+
+Следовательно,
+\[
+\sqrt{n}(\widehat{\theta}_{\mathrm{MLE}}-\theta)
+\xrightarrow{d}
+\mathcal{N}\left(0;\frac{1}{i(\theta)}\right).
+\]
+\end{proofbox}
+
+\newpage
+
+\section{Доверительные интервалы}
+
+\subsection{Определение и общая схема}
+
+Пусть $X_1,\ldots,X_n\sim F_\theta$, где $\theta\in\Theta\subseteq\mathbb R$, и $X=(X_1,\ldots,X_n)$.
+
+\begin{definition}
+\textbf{Доверительным интервалом уровня $1-\alpha$} называется случайный интервал $[T_l(X),T_r(X)]$, для которого
+\[
+    \mathbb P_\theta\bigl(\theta\in[T_l(X),T_r(X)]\bigr)
+    \geq 1-\alpha,\qquad \forall\theta\in\Theta
+\]
+\end{definition}
+
+Общая схема построения: выбираем статистику $G(X;\theta)$, распределение которой не зависит от $\theta$. Пусть $q_\gamma$ --- квантиль уровня $\gamma$ этого распределения. Тогда
+\[
+    \mathbb P_\theta\left(
+        q_{\alpha/2}\leq G(X;\theta)\leq q_{1-\alpha/2}
+    \right)=1-\alpha
+\]
+при непрерывном распределении $G$. Квантили $q_{\alpha/2}$ и $q_{1-\alpha/2}$ отсекают левый и правый хвосты вероятности $\alpha/2$ каждый. Разрешая неравенство относительно $\theta$, получаем доверительный интервал.
+
+\begin{example}
+1) Пусть $X_1,\ldots,X_n\sim\mathcal N(\mu,\sigma^2)$, $\sigma$ известно. Построим доверительный интервал для $\mu$.
+
+Для одной случайной величины
+\[
+    G_1(X;\mu)=\frac{X_1-\mu}{\sigma}\sim\mathcal N(0,1)
+\]
+Следовательно,
+\[
+    \mathbb P\left(
+        q_{\alpha/2}\leq\frac{X_1-\mu}{\sigma}
+        \leq q_{1-\alpha/2}
+    \right)=1-\alpha
+\]
+Так как $q_{\alpha/2}=-q_{1-\alpha/2}$, то
+\[
+    \mathbb P\left(
+        \left|\frac{X_1-\mu}{\sigma}\right|
+        \leq q_{1-\alpha/2}
+    \right)=1-\alpha
+\]
+
+2) Для среднего по выборке
+\[
+    \overline X=\frac1n\sum_{k=1}^nX_k
+    \sim\mathcal N\left(\mu,\frac{\sigma^2}{n}\right)
+\]
+поэтому
+\[
+    G_2(X;\mu)=\sqrt n\,\frac{\overline X-\mu}{\sigma}
+    \sim\mathcal N(0,1)
+\]
+Отсюда получаем доверительный интервал для $\mu$:
+\[
+    \left[
+        \overline X-\frac{\sigma q_{1-\alpha/2}}{\sqrt n},\;
+        \overline X+\frac{\sigma q_{1-\alpha/2}}{\sqrt n}
+    \right]
+\]
+\end{example}
+
+\subsection{Распределения статистик}
+
+\begin{example}
+3) Пусть $X_0,X_1,\ldots,X_n$ --- независимые одинаково распределённые случайные величины, $X_k\sim\mathcal N(0,1)$. Тогда
+\[
+    S_n^2=\sum_{k=1}^nX_k^2\sim\chi^2(n)
+\]
+где $\chi^2(n)$ --- распределение хи-квадрат с $n$ степенями свободы. При параметризации гамма-распределения через интенсивность
+\[
+    \chi^2(n)\sim\Gamma\left(\frac n2,\frac12\right)
+\]
+
+Статистика
+\[
+    T_n=\frac{X_0}{\sqrt{\frac1n\sum_{k=1}^nX_k^2}}
+    \sim T(n)
+\]
+имеет распределение Стьюдента с $n$ степенями свободы.
+
+Пусть также $\chi_n^2\sim\chi^2(n)$ и $\chi_m^2\sim\chi^2(m)$ независимы. Тогда
+\[
+    F_{n,m}=\frac{\chi_n^2/n}{\chi_m^2/m}\sim F(n,m)
+\]
+--- распределение Фишера.
+\end{example}
+
+\begin{note}
+Параметр распределения может быть не натуральным числом.
+\end{note}
+
+\subsection{Теорема Фишера и следствия}
+
+\begin{theorem}{Фишера}
+Пусть $X_1,\ldots,X_n$ --- независимая выборка из $\mathcal N(\mu,\sigma^2)$
+
+Тогда:
+
+1) $\displaystyle \overline X\sim\mathcal N\left(\mu,\frac{\sigma^2}{n}\right)$
+
+2) $\displaystyle \frac{nS_*^2}{\sigma^2}
+    =\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$
+
+3) $\overline X$ и $S_*^2$ независимы; $\overline X$ и $S^2$ независимы.
+\end{theorem}
+
+\begin{proofbox}{}
+Рассмотрим $Z_k=(X_k-\mu)/\sigma$. Вектор $(Z_1,\ldots,Z_n)$ имеет стандартное многомерное нормальное распределение. Выберем ортогональное преобразование так, чтобы его первая координата была
+\[
+    U_1=\frac1{\sqrt n}\sum_{k=1}^nZ_k
+    =\sqrt n\,\frac{\overline X-\mu}{\sigma}
+\]
+Тогда $U_1,\ldots,U_n$ --- независимые стандартные нормальные случайные величины. При этом
+\[
+    \sum_{j=2}^nU_j^2
+    =\sum_{k=1}^n\frac{(X_k-\overline X)^2}{\sigma^2}
+    =\frac{(n-1)S^2}{\sigma^2}
+\]
+Отсюда следуют распределение $\chi^2(n-1)$ и независимость $\overline X$ от $S^2$, а значит, и от $S_*^2$. Распределение $\overline X$ следует из нормальности и независимости исходных наблюдений.
+\end{proofbox}
+
+\begin{corollary}
+Для нормальной выборки
+\[
+    \sqrt n\,\frac{\overline X-\mu}{S}\sim T(n-1)
+\]
+\end{corollary}
+
+\begin{proofbox}{}
+Из теоремы Фишера следует, что
+\[
+    \sqrt n\,\frac{\overline X-\mu}{\sigma}\sim\mathcal N(0,1),
+    \qquad
+    \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)
+\]
+и эти величины независимы. Поэтому
+\[
+    \sqrt n\,\frac{\overline X-\mu}{S}
+    =\frac{\displaystyle\sqrt n\,\frac{\overline X-\mu}{\sigma}}
+           {\displaystyle\sqrt{\frac{(n-1)S^2}{\sigma^2}\cdot\frac1{n-1}}}
+    \sim T(n-1)
+\]
+\end{proofbox}
+
+\begin{corollary}
+Пусть $X_1,\ldots,X_n\sim\mathcal N(\mu_x,\sigma_x^2)$ и $Y_1,\ldots,Y_m\sim\mathcal N(\mu_y,\sigma_y^2)$ --- независимые нормальные выборки. Тогда
+\[
+    \frac{S_x^2/\sigma_x^2}{S_y^2/\sigma_y^2}
+    \sim F(n-1,m-1)
+\]
+\end{corollary}
+
+\begin{proofbox}{}
+По теореме Фишера
+\[
+    \frac{(n-1)S_x^2}{\sigma_x^2}\sim\chi^2(n-1),
+    \qquad
+    \frac{(m-1)S_y^2}{\sigma_y^2}\sim\chi^2(m-1)
+\]
+Эти величины независимы, поэтому
+\[
+    \frac{S_x^2/\sigma_x^2}{S_y^2/\sigma_y^2}
+    =\frac{\displaystyle\frac{(n-1)S_x^2}{\sigma_x^2}\cdot\frac1{n-1}}
+           {\displaystyle\frac{(m-1)S_y^2}{\sigma_y^2}\cdot\frac1{m-1}}
+    \sim F(n-1,m-1)
+\]
+\end{proofbox}
+
+\begin{corollary}
+Пусть $X_1,\ldots,X_n\sim\mathcal N(\mu_x,\sigma^2)$ и $Y_1,\ldots,Y_m\sim\mathcal N(\mu_y,\sigma^2)$ --- независимые нормальные выборки с общей дисперсией. Тогда
+\[
+    \frac{\overline X-\overline Y-(\mu_x-\mu_y)}
+         {S_p\sqrt{\frac1n+\frac1m}}
+    \sim T(n+m-2),
+    \qquad
+    S_p^2=\frac{(n-1)S_x^2+(m-1)S_y^2}{n+m-2}
+\]
+\end{corollary}
+
+\begin{proofbox}{}
+Имеем
+\[
+    \overline X\sim\mathcal N\left(\mu_x,\frac{\sigma^2}{n}\right),
+    \qquad
+    \overline Y\sim\mathcal N\left(\mu_y,\frac{\sigma^2}{m}\right)
+\]
+Следовательно,
+\[
+    \overline X-\overline Y-(\mu_x-\mu_y)
+    \sim\mathcal N\left(0,\frac{\sigma^2}{n}+\frac{\sigma^2}{m}\right)
+\]
+и
+\[
+    \frac{\overline X-\overline Y-(\mu_x-\mu_y)}
+         {\sqrt{\frac{\sigma^2}{n}+\frac{\sigma^2}{m}}}
+    \sim\mathcal N(0,1)
+\]
+По теореме Фишера
+\[
+    \frac{(n-1)S_x^2}{\sigma^2}
+    +\frac{(m-1)S_y^2}{\sigma^2}
+    \sim\chi^2(n+m-2)
+\]
+и эта сумма независима от $\overline X-\overline Y$. Таким образом,
+\[
+    \frac{\displaystyle
+        \frac{\overline X-\overline Y-(\mu_x-\mu_y)}
+             {\sqrt{\frac{\sigma^2}{n}+\frac{\sigma^2}{m}}}}
+         {\displaystyle
+        \sqrt{\frac1{n+m-2}\left(
+            \frac{(n-1)S_x^2}{\sigma^2}+
+            \frac{(m-1)S_y^2}{\sigma^2}
+        \right)}}
+    \sim T(n+m-2)
+\]
+\end{proofbox}
+
+\subsection{Примеры построения доверительных интервалов}
+
+\begin{example}
+1) Пусть $X_1,\ldots,X_n\sim\mathcal N(\mu,\sigma^2)$, $\mu$ известно, $\sigma^2$ неизвестно. Тогда
+\[
+    \sum_{k=1}^n\frac{(X_k-\mu)^2}{\sigma^2}\sim\chi^2(n)
+\]
+Поэтому
+\[
+    \mathbb P\left(
+        q_{\alpha/2}\leq
+        \sum_{k=1}^n\frac{(X_k-\mu)^2}{\sigma^2}
+        \leq q_{1-\alpha/2}
+    \right)=1-\alpha
+\]
+Доверительный интервал для $\sigma^2$:
+\[
+    \left[
+        \frac{\sum_{k=1}^n(X_k-\mu)^2}{q_{1-\alpha/2}},\;
+        \frac{\sum_{k=1}^n(X_k-\mu)^2}{q_{\alpha/2}}
+    \right]
+\]
+Здесь $q_\gamma$ --- квантиль распределения $\chi^2(n)$.
+
+2) Если $X_1,\ldots,X_n\sim\mathcal N(\mu,\sigma^2)$, где $\mu$ неизвестно, то
+\[
+    \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)
+\]
+
+3) Пусть $X_1,\ldots,X_n\sim\mathcal N(\mu,\sigma^2)$, $\sigma$ неизвестно. Поскольку
+\[
+    \sqrt n\,\frac{\overline X-\mu}{S}\sim T(n-1)
+\]
+то доверительный интервал для $\mu$ имеет вид
+\[
+    \left[
+        \overline X-\frac{q_{1-\alpha/2}S}{\sqrt n},\;
+        \overline X+\frac{q_{1-\alpha/2}S}{\sqrt n}
+    \right]
+\]
+где $q_{1-\alpha/2}$ --- квантиль распределения $T(n-1)$.
+
+4) Рассмотрим независимые выборки
+\[
+    X_1,\ldots,X_n\sim\mathcal N(\mu_x,\sigma_x^2),
+    \qquad
+    Y_1,\ldots,Y_m\sim\mathcal N(\mu_y,\sigma_y^2)
+\]
+При неизвестных и, вообще говоря, различных дисперсиях для разности средних используется приближение
+\[
+    \frac{\overline X-\overline Y-(\mu_x-\mu_y)}
+         {\sqrt{\frac{S_x^2}{n}+\frac{S_y^2}{m}}}
+    \approx T(\nu)
+\]
+где $\nu$ --- приближённое число степеней свободы.
+
+Если $\sigma_x^2=\sigma_y^2=\sigma^2$, рассматриваются доверительные интервалы для $\sigma^2$ и $\mu_x-\mu_y$. При различных дисперсиях также можно рассматривать доверительный интервал для отношения $\sigma_x^2/\sigma_y^2$.
+\end{example}
+
+\newpage
+
+\section{Асимптотические доверительные интервалы}
+
+\begin{definition}
+\textbf{Асимптотическим доверительным интервалом уровня $1-\alpha$} называется последовательность случайных интервалов $[T_l(X),T_r(X)]$, для которой
+\[
+    \lim_{n\to\infty}
+    \mathbb P_\theta\bigl(\theta\in[T_l(X),T_r(X)]\bigr)
+    \geq 1-\alpha
+\]
+\end{definition}
+
+Пусть
+\[
+    G(X;\theta)\xrightarrow{\mathcal D}U
+\]
+где распределение $U$ не зависит от $\theta$. Тогда
+\[
+    \mathbb P_\theta\left(
+        q_{\alpha/2}\leq G(X;\theta)\leq q_{1-\alpha/2}
+    \right)\approx1-\alpha
+\]
+где $q_\gamma$ --- квантиль распределения $U$.
+
+\begin{example}
+1) Асимптотический доверительный интервал для $\mu$. По центральной предельной теореме и лемме Слуцкого
+\[
+    \sqrt n\,\frac{\overline X-\mu}{S}
+    \xrightarrow{\mathcal D}\mathcal N(0,1)
+\]
+
+2) Асимптотический доверительный интервал для $\sigma^2$. По дельта-методу
+\[
+    \sqrt n\,
+    \frac{S^2-\sigma^2}
+         {\sqrt{\overline{(X-\overline X)^4}-S^4}}
+    \longrightarrow\mathcal N(0,1)
+\]
+где
+\[
+    \overline{(X-\overline X)^4}
+    =\frac1n\sum_{k=1}^n(X_k-\overline X)^4
+\]
+
+3) Асимптотический доверительный интервал для медианы. Пусть $f$ --- плотность распределения, а $\operatorname{med}X$ --- его медиана. Тогда
+\[
+    \sqrt n\,f\bigl(X_{(\lfloor n/2\rfloor)}\bigr)
+    \frac{X_{(\lfloor n/2\rfloor)}-\operatorname{med}X}
+         {\sqrt{\frac12\cdot\frac12}}
+    \longrightarrow\mathcal N(0,1)
+\]
+
+4) Доверительные интервалы, основанные на оценках максимального правдоподобия в регулярной модели. Пусть $\widehat\theta$ --- оценка максимального правдоподобия. Тогда
+\[
+    \sqrt n\,(\widehat\theta-\theta)
+    \xrightarrow{\mathcal D}
+    \mathcal N\left(0,\frac1{i(\theta)}\right)
+\]
+Следовательно,
+\[
+    \sqrt{i(\widehat\theta)}\,\sqrt n\,(\widehat\theta-\theta)
+    \longrightarrow\mathcal N(0,1)
+\]
+\end{example}
+
+\newpage
+
+
 
 \end{document}
