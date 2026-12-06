@@ -186,7 +186,7 @@
 
 \tableofcontents
 
-\vspace{2.3cm}
+\vspace{0.5cm}
 
 \begin{center}
     \includegraphics[width=0.65\textwidth]{cat.png}
@@ -6283,11 +6283,9 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 
 Таким образом,
 \[
-\boxed{
-\int_\gamma f\,d\ell
+    \int_\gamma f\,d\ell
 =
 \int_a^b f(\gamma(t))\|\gamma'(t)\|\,dt.
-}
 \]
 \end{proofbox}
 
@@ -7409,5 +7407,2183 @@ I
 \end{example}
 
 \newpage
+
+\section{Формула Грина}
+
+\subsection{Приближение криволинейного интеграла интегралами по ломаной}
+
+\begin{lemma}{о приближении криволинейного интеграла второго рода интегралами по ломаной}
+
+Пусть $K\subset\mathbb R^2$ — компакт,
+\[
+\gamma:[a,b]\longrightarrow K
+\]
+— гладкая кривая,
+\[
+\omega=P\,dx+Q\,dy,
+\qquad P,Q\in C(K)
+\]
+
+Рассмотрим разбиение
+\[
+\Delta:\quad
+a=t_0<t_1<\ldots<t_m=b
+\]
+и точки
+\[
+A_i=\gamma(t_i)
+\]
+
+Пусть $\Lambda_\Delta$ — вписанная в $\gamma$ ломаная с вершинами
+\[
+A_0,A_1,\ldots,A_m
+\]
+причём все её звенья лежат в области определения $P$ и $Q$.
+
+Тогда при измельчении разбиения
+\[
+\int_\gamma\omega
+=
+\lim_{|\Delta|\to 0}
+\int_{\Lambda_\Delta}\omega
+\]
+где
+\[
+|\Delta|
+=
+\max_{1\leq i\leq m}
+(t_i-t_{i-1})
+\]
+
+При этом
+\[
+\lambda(\Delta)
+=
+\max_{1\leq i\leq m}|A_i-A_{i-1}|
+\longrightarrow 0
+\]
+— максимальная длина звена ломаной.
+
+\end{lemma}
+
+\begin{proofbox}{}
+
+Достаточно рассмотреть случай
+\[
+\omega=P\,dx
+\]
+поскольку для $Q\,dy$ рассуждения аналогичны.
+
+Обозначим
+\[
+\Delta x_i=x(t_i)-x(t_{i-1})
+\]
+
+Тогда
+\[
+\begin{aligned}
+\left|
+\int_\gamma P\,dx
+-
+\int_{\Lambda_\Delta}P\,dx
+\right|
+&=
+\left|
+\int_\gamma P\,dx
+-
+\sum_{i=1}^m
+\int_{A_{i-1}A_i}P\,dx
+\right|
+\end{aligned}
+\]
+
+Добавим и вычтем сумму
+\[
+\sum_{i=1}^m P(A_i)\Delta x_i
+\]
+
+Получаем
+\[
+\begin{aligned}
+&\left|
+\int_\gamma P\,dx
+-
+\int_{\Lambda_\Delta}P\,dx
+\right|\\
+&\leq
+\left|
+\int_\gamma P\,dx
+-
+\sum_{i=1}^mP(A_i)\Delta x_i
+\right|\\
+&\quad+
+\sum_{i=1}^m
+\left|
+\int_{A_{i-1}A_i}
+\bigl(P(A_i)-P(x,y)\bigr)\,dx
+\right|
+\end{aligned}
+\]
+
+Так как $P$ непрерывна на компакте, она равномерно непрерывна.
+
+Следовательно, при достаточно мелком разбиении
+\[
+|P(\gamma(t))-P(A_i)|<\varepsilon,
+\qquad t\in[t_{i-1},t_i]
+\]
+
+Аналогичная оценка справедлива на каждом звене ломаной.
+
+Поэтому
+\[
+\begin{aligned}
+&\left|
+\int_\gamma P\,dx
+-
+\sum_{i=1}^mP(A_i)\Delta x_i
+\right|\\
+&=
+\left|
+\sum_{i=1}^m
+\int_{t_{i-1}}^{t_i}
+\bigl(P(\gamma(t))-P(A_i)\bigr)x'(t)\,dt
+\right|\\
+&\leq
+\varepsilon\int_a^b|x'(t)|\,dt
+\end{aligned}
+\]
+
+Кроме того,
+\[
+\begin{aligned}
+&\sum_{i=1}^m
+\left|
+\int_{A_{i-1}A_i}
+\bigl(P(A_i)-P(x,y)\bigr)\,dx
+\right|\\
+&\leq
+\varepsilon\sum_{i=1}^m|\Delta x_i|\\
+&\leq
+\varepsilon\int_a^b|x'(t)|\,dt
+\end{aligned}
+\]
+
+Таким образом,
+\[
+\left|
+\int_\gamma P\,dx
+-
+\int_{\Lambda_\Delta}P\,dx
+\right|
+\leq
+2\varepsilon\int_a^b|x'(t)|\,dt
+\]
+
+Поскольку $\varepsilon$ произвольно, получаем
+\[
+\int_\gamma P\,dx
+=
+\lim_{|\Delta|\to0}
+\int_{\Lambda_\Delta}P\,dx
+\]
+
+Аналогично,
+\[
+\int_\gamma Q\,dy
+=
+\lim_{|\Delta|\to0}
+\int_{\Lambda_\Delta}Q\,dy
+\]
+
+Следовательно,
+\[
+\int_\gamma\omega
+=
+\lim_{|\Delta|\to0}
+\int_{\Lambda_\Delta}\omega
+\]
+
+\end{proofbox}
+
+\subsection{Теорема Грина}
+
+\begin{definition}
+
+Пусть $\gamma$ — простой замкнутый кусочно-гладкий контур, ограничивающий область $D$.
+
+\textbf{Положительным направлением обхода} контура называется направление, при котором область $D$ остаётся слева от движущейся точки.
+
+Для внешней границы области это обход против часовой стрелки.
+
+\end{definition}
+
+\begin{theorem}{Формула Грина}
+
+Пусть $\gamma=\partial D$ — положительно ориентированный простой замкнутый кусочно-гладкий контур, ограничивающий область $D$.
+
+Пусть
+\[
+P,Q\in C^1(D),\ D \text{ - замкнуто}
+\]
+
+Тогда
+\[
+\oint_{\partial D}P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+\end{theorem}
+
+\begin{proofbox}{}
+
+\textbf{1. Пусть область $D$ элементарна относительно $x$ и $y$.}
+
+Предположим, что
+\[
+D=
+\left\{
+(x,y)\ \middle|\
+x\in[a,b],\
+y_1(x)\leq y\leq y_2(x)
+\right\}
+\]
+
+Также область представима в виде
+\[
+D=
+\left\{
+(x,y)\ \middle|\
+y\in[c,d],\
+x_1(y)\leq x\leq x_2(y)
+\right\}
+\]
+
+Рассмотрим интеграл
+\[
+\iint_D\frac{\partial P}{\partial y}\,dx\,dy
+\]
+
+По формуле Ньютона — Лейбница
+\[
+\begin{aligned}
+\iint_D\frac{\partial P}{\partial y}\,dx\,dy
+&=
+\int_a^b
+\left(
+\int_{y_1(x)}^{y_2(x)}
+\frac{\partial P}{\partial y}\,dy
+\right)\,dx\\
+&=
+\int_a^b
+\bigl(
+P(x,y_2(x))-P(x,y_1(x))
+\bigr)\,dx
+\end{aligned}
+\]
+
+С учётом положительной ориентации границы
+\[
+\begin{aligned}
+&\int_a^b
+\bigl(
+P(x,y_2(x))-P(x,y_1(x))
+\bigr)\,dx\\
+&=
+-\int_{\gamma_{\text{верх}}}P\,dx
+-\int_{\gamma_{\text{низ}}}P\,dx\\
+&=
+-\oint_{\partial D}P\,dx
+\end{aligned}
+\]
+
+Следовательно,
+\[
+\iint_D\frac{\partial P}{\partial y}\,dx\,dy
+=
+-\oint_{\partial D}P\,dx
+\]
+
+Аналогично, рассматривая область как элементарную относительно $y$, получаем
+\[
+\iint_D\frac{\partial Q}{\partial x}\,dx\,dy
+=
+\oint_{\partial D}Q\,dy
+\]
+
+Вычитая первое равенство из второго, имеем
+\[
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+=
+\oint_{\partial D}P\,dx+Q\,dy
+\]
+
+\textbf{2. Пусть область разбивается на конечное число элементарных областей.}
+
+Представим
+\[
+D=\bigcup_{i=1}^{m}D_i
+\]
+
+Для каждой элементарной области $D_i$ формула Грина уже доказана:
+\[
+\iint_{D_i}
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+=
+\oint_{\partial D_i}P\,dx+Q\,dy
+\]
+
+Суммируем по всем областям:
+\[
+\begin{aligned}
+&\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy\\
+&=
+\sum_{i=1}^{m}
+\oint_{\partial D_i}P\,dx+Q\,dy
+\end{aligned}
+\]
+
+Интегралы по внутренним границам сокращаются, поскольку каждая общая граница проходится дважды в противоположных направлениях.
+
+Поэтому
+\[
+\sum_{i=1}^{m}
+\oint_{\partial D_i}P\,dx+Q\,dy
+=
+\oint_{\partial D}P\,dx+Q\,dy
+\]
+
+\textbf{3. Общий случай.}
+
+Приближаем границу области ломаной, получая многоугольную область.
+
+Многоугольную область можно разбить на конечное число треугольников, для которых формула уже доказана.
+
+Переходя к пределу и используя лемму о приближении криволинейного интеграла интегралами по ломаной, получаем формулу Грина для исходной области:
+\[
+\oint_{\partial D}P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+\end{proofbox}
+
+\begin{example}
+
+Вычислить
+\[
+I=\oint_\gamma 3x^2y\,dx+x^3\,dy
+\]
+где $\gamma$ — простой замкнутый кусочно-гладкий контур.
+
+Обозначим
+\[
+P=3x^2y,
+\qquad Q=x^3
+\]
+
+Тогда
+\[
+\frac{\partial P}{\partial y}=3x^2,
+\qquad
+\frac{\partial Q}{\partial x}=3x^2
+\]
+
+По формуле Грина
+\[
+\begin{aligned}
+I
+&=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy\\
+&=
+\iint_D(3x^2-3x^2)\,dx\,dy\\
+&=
+\iint_D0\,dx\,dy=0
+\end{aligned}
+\]
+
+\end{example}
+
+\subsection{Формула Грина для многосвязной области}
+
+\begin{note}
+
+Для многосвязной области формула Грина также верна.
+
+Пусть $D$ — область, ограниченная простыми замкнутыми контурами
+\[
+\gamma_0,\gamma_1,\ldots,\gamma_n
+\]
+где $\gamma_0$ — внешний контур, содержащий внутри себя контуры $\gamma_1,\ldots,\gamma_n$.
+
+Все контуры ориентированы положительно относительно области $D$, то есть при обходе область остаётся слева.
+
+Тогда
+\[
+\boxed{
+\oint_{\gamma_0\cup\gamma_1\cup\cdots\cup\gamma_n}
+P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+}
+\]
+
+\end{note}
+
+\begin{proofbox}{}
+
+Проведём разрезы, соединяющие внутренние контуры с внешним, например $AD$ и $CE$.
+
+После разрезов получаем односвязную область, границу которой можно рассматривать как один контур $\Gamma$.
+
+По формуле Грина для одного контура
+\[
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+=
+\oint_\Gamma P\,dx+Q\,dy
+\]
+
+Обозначим $\omega=P\,dx+Q\,dy$.
+
+Тогда
+\[
+\begin{aligned}
+\oint_\Gamma\omega
+&=
+\oint_{\gamma_0}\omega
++\int_{AD}\omega
++\oint_{\gamma_1}\omega
++\int_{DA}\omega\\
+&\quad+
+\oint_{\gamma_2}\omega
++\int_{CE}\omega
++\int_{EC}\omega
+\end{aligned}
+\]
+
+Интегралы по разрезам сокращаются:
+\[
+\int_{AD}\omega+\int_{DA}\omega=0
+\]
+\[
+\int_{CE}\omega+\int_{EC}\omega=0
+\]
+
+Следовательно,
+\[
+\oint_\Gamma\omega
+=
+\oint_{\gamma_0}\omega
++
+\oint_{\gamma_1}\omega
++
+\oint_{\gamma_2}\omega
+\]
+
+Аналогично для произвольного конечного числа внутренних контуров:
+\[
+\oint_\Gamma\omega
+=
+\sum_{i=0}^{n}\oint_{\gamma_i}\omega
+\]
+
+Таким образом,
+\[
+\sum_{i=0}^{n}
+\oint_{\gamma_i}P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+\end{proofbox}
+
+\newpage
+
+
+
+
+
+\subsection{Свойства КИ-2}
+
+\begin{props}{криволинейного интеграла второго рода}
+
+1) \textbf{Независимость от параметризации.}
+
+Криволинейный интеграл второго рода не зависит от выбора параметризации кривой, сохраняющей её ориентацию.
+
+2) \textbf{Изменение ориентации.}
+
+При изменении ориентации кривой интеграл меняет знак:
+\[
+\int_{\gamma^{-1}}\omega=-\int_\gamma\omega
+\]
+
+3) \textbf{Линейность и аддитивность.}
+
+Для любых $\alpha,\beta\in\mathbb{R}$:
+\[
+\int_\gamma(\alpha\omega_1+\beta\omega_2)
+=
+\alpha\int_\gamma\omega_1+
+\beta\int_\gamma\omega_2
+\]
+
+Если $\gamma=\gamma_1\cup\gamma_2$, причём конец $\gamma_1$ совпадает с началом $\gamma_2$, то
+\[
+\int_\gamma\omega
+=
+\int_{\gamma_1}\omega+
+\int_{\gamma_2}\omega
+\]
+
+4) \textbf{Связь КИ-1 и КИ-2.}
+
+Пусть $\alpha$ и $\beta$ — углы между положительным направлением касательной к кривой и положительными направлениями осей $Ox$ и $Oy$ соответственно.
+
+Тогда
+\[
+(\cos\alpha,\cos\beta)
+=
+\frac{d\vec r}{dl}
+\]
+где $l$ — длина дуги.
+
+Следовательно,
+\[
+\int_\gamma P\,dx+Q\,dy
+=
+\int_\gamma(P\cos\alpha+Q\cos\beta)\,dl
+\]
+
+\end{props}
+
+\begin{proofbox}{свойства 1}
+
+Пусть $\gamma$ и $\widetilde{\gamma}$ — две параметризации одной кривой:
+\[
+\gamma(t)=(x(t),y(t)),
+\qquad t\in[a,b]
+\]
+\[
+\widetilde{\gamma}(\theta)
+=
+(\widetilde{x}(\theta),\widetilde{y}(\theta)),
+\qquad \theta\in[\alpha,\beta]
+\]
+
+Причём
+\[
+\widetilde{\gamma}(\theta)
+=
+\gamma(\varphi(\theta))
+\]
+где $\varphi$ — гладкая возрастающая функция,
+\[
+\varphi:[\alpha,\beta]\to[a,b]
+\]
+
+Рассмотрим интеграл от $P\,dx$:
+\[
+\begin{aligned}
+\int_a^b P(\gamma(t))x'(t)\,dt
+&=
+\int_\alpha^\beta
+P(\gamma(\varphi(\theta)))
+x'(\varphi(\theta))
+\varphi'(\theta)\,d\theta\\
+&=
+\int_\alpha^\beta
+P(\widetilde{\gamma}(\theta))
+\widetilde{x}'(\theta)\,d\theta
+\end{aligned}
+\]
+
+Здесь использована замена переменной
+\[
+t=\varphi(\theta),
+\qquad
+dt=\varphi'(\theta)\,d\theta
+\]
+
+Аналогично для интеграла от $Q\,dy$.
+
+Следовательно,
+\[
+\int_\gamma\omega
+=
+\int_{\widetilde{\gamma}}\omega
+\]
+
+\end{proofbox}
+
+\begin{proofbox}{свойства 2}
+
+Пусть
+\[
+\gamma(t)=(x(t),y(t)),
+\qquad t\in[a,b]
+\]
+
+При изменении ориентации кривую можно параметризовать заменой
+\[
+t=a+b-s
+\]
+
+Тогда
+\[
+\begin{aligned}
+\int_{\gamma^{-1}}\omega
+&=
+\int_b^a
+\left(
+P(\gamma(t))x'(t)+
+Q(\gamma(t))y'(t)
+\right)\,dt\\
+&=
+-\int_a^b
+\left(
+P(\gamma(t))x'(t)+
+Q(\gamma(t))y'(t)
+\right)\,dt\\
+&=
+-\int_\gamma\omega
+\end{aligned}
+\]
+
+\end{proofbox}
+
+\begin{proofbox}{свойства 3}
+
+Линейность криволинейного интеграла следует из линейности определённого интеграла.
+
+Аддитивность следует из свойства
+\[
+\int_a^b f(t)\,dt
+=
+\int_a^c f(t)\,dt+
+\int_c^b f(t)\,dt
+\]
+
+\end{proofbox}
+
+\begin{proofbox}{свойства 4}
+
+Пусть $l$ — длина дуги кривой.
+
+Тогда
+\[
+\cos\alpha=\frac{dx}{dl},
+\qquad
+\cos\beta=\frac{dy}{dl}
+\]
+
+Отсюда
+\[
+dx=\cos\alpha\,dl,
+\qquad
+dy=\cos\beta\,dl
+\]
+
+Подставляя в КИ-2, получаем
+\[
+\begin{aligned}
+\int_\gamma P\,dx+Q\,dy
+&=
+\int_\gamma
+P\cos\alpha\,dl+
+Q\cos\beta\,dl\\
+&=
+\int_\gamma
+(P\cos\alpha+Q\cos\beta)\,dl
+\end{aligned}
+\]
+
+\end{proofbox}
+
+\subsection{Примеры вычисления КИ-2}
+
+\begin{example}
+
+Вычислить
+\[
+I=\int_\gamma(x+y)\,dx+2y\,dy
+\]
+
+\textbf{1) Пусть $\gamma$ — часть параболы}
+\[
+y=x^2
+\]
+от точки $(0,0)$ до точки $(2,4)$.
+
+Параметризация кривой:
+\[
+\gamma(t)=(t,t^2),
+\qquad t\in[0,2]
+\]
+
+Тогда
+\[
+dx=dt,
+\qquad
+dy=2t\,dt
+\]
+
+Следовательно,
+\[
+\begin{aligned}
+I
+&=
+\int_0^2
+\left(
+(t+t^2)+2t^2\cdot2t
+\right)\,dt\\
+&=
+\int_0^2(t+t^2+4t^3)\,dt\\
+&=
+\left.
+\left(
+\frac{t^2}{2}+\frac{t^3}{3}+t^4
+\right)
+\right|_0^2\\
+&=
+2+\frac83+16
+=
+\frac{62}{3}
+\end{aligned}
+\]
+
+\textbf{2) Пусть $\gamma$ — правая полуокружность}
+\[
+\gamma:
+\begin{cases}
+x^2+y^2=4\\
+x\geq0
+\end{cases}
+\]
+
+Выберем параметризацию
+\[
+\begin{cases}
+x=2\cos t\\
+y=2\sin t
+\end{cases},
+\qquad
+t\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]
+\]
+
+Тогда
+\[
+dx=-2\sin t\,dt,
+\qquad
+dy=2\cos t\,dt
+\]
+
+Подставляем:
+\[
+\begin{aligned}
+I
+&=
+\int_{-\pi/2}^{\pi/2}
+\Bigl(
+(2\cos t+2\sin t)(-2\sin t)
++4\sin t\cdot2\cos t
+\Bigr)\,dt\\
+&=
+\int_{-\pi/2}^{\pi/2}
+\left(
+4\sin t\cos t-4\sin^2t
+\right)\,dt\\
+&=
+-4\int_{-\pi/2}^{\pi/2}\sin^2t\,dt\\
+&=-2\pi
+\end{aligned}
+\]
+
+\end{example}
+
+\begin{note}
+
+\textbf{Для многосвязной области формула Грина также верна}
+
+Пусть $D$ — область, ограниченная контурами
+\[
+\gamma_0,\gamma_1,\ldots,\gamma_n
+\]
+где $\gamma_0$ — внешний контур, содержащий внутри себя контуры $\gamma_1,\ldots,\gamma_n$.
+
+Все контуры ориентированы положительно относительно области $D$.
+
+Тогда
+\[
+\oint_{\gamma_0\cup\gamma_1\cup\cdots\cup\gamma_n}
+P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+\end{note}
+
+\begin{proofbox}{}
+
+Рассмотрим область $D$ с двумя внутренними контурами $\gamma_1$ и $\gamma_2$.
+
+Проведём разрезы $AD$ и $CE$, соединяющие внутренние контуры с внешним.
+
+После разрезов получаем односвязную область, граница которой является одним замкнутым контуром $\Gamma$.
+
+По формуле Грина для одного контура
+\[
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+=
+\oint_\Gamma P\,dx+Q\,dy
+\]
+
+Обозначим
+\[
+\omega=P\,dx+Q\,dy
+\]
+
+Тогда
+\[
+\begin{aligned}
+\oint_\Gamma\omega
+&=
+\oint_{\gamma_0}\omega
++\int_{AD}\omega
++\oint_{\gamma_1}\omega
++\int_{DA}\omega\\
+&\quad+
+\int_{CE}\omega
++\oint_{\gamma_2}\omega
++\int_{EC}\omega
+\end{aligned}
+\]
+
+Поскольку разрезы проходятся дважды в противоположных направлениях,
+\[
+\int_{AD}\omega+\int_{DA}\omega=0
+\]
+\[
+\int_{CE}\omega+\int_{EC}\omega=0
+\]
+
+Следовательно,
+\[
+\oint_\Gamma\omega
+=
+\oint_{\gamma_0}\omega+
+\oint_{\gamma_1}\omega+
+\oint_{\gamma_2}\omega
+\]
+
+Аналогично для произвольного конечного числа внутренних контуров:
+\[
+\oint_{\gamma_0\cup\cdots\cup\gamma_n}\omega
+=
+\sum_{i=0}^n\oint_{\gamma_i}\omega
+\]
+
+Таким образом,
+\[
+\oint_{\gamma_0\cup\cdots\cup\gamma_n}
+P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+\end{proofbox}
+
+\newpage
+
+\section{Независимость КИ-2 от пути}
+
+\subsection{Определение независимости от пути}
+
+\begin{definition}
+
+Криволинейный интеграл $\displaystyle\int\omega$ \textbf{не зависит от пути}, если для любых двух путей $L_1$ и $L_2$ с общими началом $A$ и концом $B$ выполняется
+\[
+\int_{L_1}\omega=\int_{L_2}\omega
+\]
+
+\end{definition}
+
+\subsection{Теорема о независимости КИ-2 от пути}
+
+\begin{theorem}{о независимости криволинейного интеграла второго рода от пути}
+
+Пусть $G\subset\mathbb{R}^2$ — односвязная область,
+\[
+\omega=P\,dx+Q\,dy,
+\qquad
+P,Q\in C(G)
+\]
+
+Тогда следующие утверждения равносильны:
+
+1) Для любого замкнутого кусочно-гладкого контура $\gamma\subset G$
+\[
+\oint_\gamma\omega=0
+\]
+
+2) Интеграл $\displaystyle\int\omega$ не зависит от пути.
+
+3) Форма $\omega$ точна в $G$, то есть существует функция $U(x,y)$ такая, что $dU=\omega$
+
+\end{theorem}
+
+\begin{proofbox}{}
+
+\textbf{1. Докажем $1\Longrightarrow2$}
+
+Пусть $L_1$ и $L_2$ — пути из точки $A$ в точку $B$.
+
+Рассмотрим замкнутый контур
+\[
+\gamma=L_1\cup L_2^{-1}
+\]
+
+Тогда по условию
+\[
+\begin{aligned}
+\int_{L_1}\omega-\int_{L_2}\omega
+&=
+\int_{L_1}\omega+
+\int_{L_2^{-1}}\omega\\
+&=
+\oint_\gamma\omega=0
+\end{aligned}
+\]
+
+Следовательно,
+\[
+\int_{L_1}\omega=\int_{L_2}\omega
+\]
+
+То есть интеграл не зависит от пути.
+
+\textbf{2. Докажем $2\Longrightarrow3$}
+
+Зафиксируем точку
+\[
+(x_0,y_0)\in G
+\]
+
+Определим функцию
+\[
+U(x,y)
+=
+\int_{(x_0,y_0)}^{(x,y)}\omega
+\]
+
+Поскольку интеграл не зависит от пути, функция $U$ определена однозначно.
+
+Найдём частную производную по $x$:
+\[
+\begin{aligned}
+\frac{\partial U}{\partial x}
+&=
+\lim_{\Delta x\to0}
+\frac{
+U(x+\Delta x,y)-U(x,y)
+}{\Delta x}\\
+&=
+\lim_{\Delta x\to0}\frac{1}{\Delta x}
+\left(
+\int_{(x_0,y_0)}^{(x+\Delta x,y)}\omega
+-
+\int_{(x_0,y_0)}^{(x,y)}\omega
+\right)\\
+&=
+\lim_{\Delta x\to0}\frac{1}{\Delta x}
+\int_{(x,y)}^{(x+\Delta x,y)}
+P\,dx+Q\,dy
+\end{aligned}
+\]
+
+На горизонтальном отрезке $dy=0$, поэтому
+\[
+\begin{aligned}
+\frac{\partial U}{\partial x}
+&=
+\lim_{\Delta x\to0}
+\frac{1}{\Delta x}
+\int_x^{x+\Delta x}P(t,y)\,dt\\
+&=
+\lim_{\Delta x\to0}
+\frac{P(\xi,y)\Delta x}{\Delta x}\\
+&=P(x,y)
+\end{aligned}
+\]
+где $\xi$ лежит между $x$ и $x+\Delta x$.
+
+Аналогично,
+\[
+\frac{\partial U}{\partial y}=Q(x,y)
+\]
+
+Следовательно,
+\[
+\begin{aligned}
+dU
+&=
+\frac{\partial U}{\partial x}\,dx+
+\frac{\partial U}{\partial y}\,dy\\
+&=
+P\,dx+Q\,dy\\
+&=\omega
+\end{aligned}
+\]
+
+Таким образом, $\omega$ — точная форма.
+
+\textbf{3. Докажем $3\Longrightarrow1$.}
+
+Пусть
+\[
+\omega=dU
+\]
+
+\textbf{Первый способ: по формуле Грина.}
+
+Для простого замкнутого контура $\gamma=\partial D$ при дополнительном условии $U\in C^2(G)$ имеем
+\[
+\oint_\gamma\omega
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+\]
+
+Так как
+\[
+Q=U_y,
+\qquad
+Q_x=U_{yx}
+\]
+и
+\[
+P=U_x,
+\qquad
+P_y=U_{xy}
+\]
+то по равенству смешанных производных
+\[
+U_{yx}=U_{xy}
+\]
+
+Следовательно,
+\[
+\oint_\gamma\omega
+=
+\iint_D(U_{yx}-U_{xy})\,dx\,dy
+=0
+\]
+
+\textbf{Второй способ: через параметризацию.}
+
+Пусть $\gamma$ — произвольный замкнутый кусочно-гладкий контур,
+\[
+\gamma(t)=(x(t),y(t)),
+\qquad t\in[a,b]
+\]
+
+Тогда
+\[
+\begin{aligned}
+\oint_\gamma P\,dx+Q\,dy
+&=
+\int_a^b
+\Bigl(
+P(x(t),y(t))x'(t)
++
+Q(x(t),y(t))y'(t)
+\Bigr)\,dt\\
+&=
+\int_a^b
+\Bigl(
+U_x(x(t),y(t))x'(t)
++
+U_y(x(t),y(t))y'(t)
+\Bigr)\,dt\\
+&=
+\int_a^b
+\frac{d}{dt}U(x(t),y(t))\,dt\\
+&=
+U(x(b),y(b))-U(x(a),y(a))
+\end{aligned}
+\]
+
+Поскольку контур замкнут,
+\[
+\gamma(a)=\gamma(b)
+\]
+
+Поэтому
+\[
+\oint_\gamma\omega=0
+\]
+
+Все три утверждения равносильны.
+
+\end{proofbox}
+
+\subsection{Следствия из теоремы}
+
+\begin{corollary}
+
+1) \textbf{Формула для первообразной.}
+
+Если интеграл не зависит от пути, то функция
+\[
+U(x,y)
+=
+\int_{(x_0,y_0)}^{(x,y)}\omega
+\]
+является первообразной формы $\omega$, то есть
+\[
+dU=\omega
+\]
+
+2) \textbf{Формула Ньютона — Лейбница для КИ-2.}
+
+Если $\omega=dU$, то для любого кусочно-гладкого пути из $A$ в $B$
+\[
+\int_A^B\omega=U(B)-U(A)
+\]
+
+\end{corollary}
+
+\subsection{Нахождение первообразной}
+
+\begin{example}
+
+Найти функцию $U(x,y)$, для которой
+\[
+dU=2(xy^3+1)\,dx+3x^2y^2\,dy
+\]
+
+\textbf{Способ 1. Через частные производные.}
+
+По определению полного дифференциала
+\[
+U_x=2(xy^3+1)
+\]
+
+Интегрируем по $x$:
+\[
+\begin{aligned}
+U
+&=
+\int2(xy^3+1)\,dx\\
+&=
+x^2y^3+2x+C(y)
+\end{aligned}
+\]
+
+Дифференцируем по $y$:
+\[
+U_y=3x^2y^2+C'(y)
+\]
+
+Но по условию
+\[
+U_y=3x^2y^2
+\]
+
+Следовательно,
+\[
+C'(y)=0
+\quad\Longrightarrow\quad
+C(y)=C=\mathrm{const}
+\]
+
+Получаем
+\[
+U(x,y)=x^2y^3+2x+C
+\]
+
+\textbf{Способ 2. Через криволинейный интеграл.}
+
+По теореме о независимости от пути
+\[
+U(x,y)
+=
+\int_{(0,0)}^{(x,y)}
+2(xy^3+1)\,dx+3x^2y^2\,dy+C
+\]
+
+Выберем путь, состоящий из двух отрезков:
+\[
+O=(0,0),\qquad
+A=(x,0),\qquad
+B=(x,y)
+\]
+
+Тогда
+\[
+U(x,y)
+=
+\int_{OA}\omega+
+\int_{AB}\omega+C
+\]
+
+На отрезке $OA$ имеем $y=0$ и $dy=0$.
+
+Поэтому
+\[
+\begin{aligned}
+\int_{OA}\omega
+&=
+\int_0^x2\,dt\\
+&=2x
+\end{aligned}
+\]
+
+На отрезке $AB$ имеем $x=\mathrm{const}$ и $dx=0$.
+
+Следовательно,
+\[
+\begin{aligned}
+\int_{AB}\omega
+&=
+\int_0^y3x^2t^2\,dt\\
+&=
+x^2y^3
+\end{aligned}
+\]
+
+Таким образом,
+\[
+U(x,y)=2x+x^2y^3+C
+\]
+
+\end{example}
+
+\newpage
+
+\section{Потенциальные векторные поля и точные дифференциальные формы}
+
+\subsection{Потенциальное векторное поле}
+
+\begin{definition}
+Векторное поле $\vec{F}=(P,Q)$ называется \textbf{потенциальным}, если дифференциальная форма
+\[
+\omega=P\,dx+Q\,dy
+\]
+является точной.
+
+При этом первообразная $U$, для которой
+\[
+dU=\omega
+\]
+называется \textbf{потенциалом} поля $\vec{F}$.
+\end{definition}
+
+\begin{note}
+Если
+\[
+dU=P\,dx+Q\,dy
+\]
+то
+\[
+\vec{F}=(P,Q)=\operatorname{grad}U
+\]
+\end{note}
+
+\subsection{Критерий точности дифференциальной формы}
+
+\begin{theorem}{Критерий точности формы}
+Пусть $G$ — область в $\mathbb{R}^2$, $P,Q\in C^1(G)$.
+
+Тогда условие
+\[
+\frac{\partial P}{\partial y}
+=
+\frac{\partial Q}{\partial x}
+\]
+является \textbf{необходимым}, а если $G$ односвязна, то и \textbf{достаточным} для того, чтобы дифференциальная форма
+\[
+\omega=P\,dx+Q\,dy
+\]
+была точной в $G$.
+\end{theorem}
+
+\begin{proofbox}{необходимости}
+
+Пусть $\omega$ — точная форма, то есть существует функция $U$, такая что
+\[
+dU=\omega
+\]
+
+Следовательно,
+\[
+U'_x=P,\qquad U'_y=Q
+\]
+
+Дифференцируя, получаем
+\[
+U''_{xy}=P'_y,\qquad U''_{yx}=Q'_x
+\]
+
+По теореме о смешанных производных
+\[
+U''_{xy}=U''_{yx}
+\]
+
+Отсюда
+\[
+\frac{\partial P}{\partial y}
+=
+\frac{\partial Q}{\partial x}
+\]
+
+\end{proofbox}
+
+\begin{proofbox}{достаточности}
+
+Пусть $G$ — односвязная область и
+\[
+P'_y=Q'_x
+\]
+
+Рассмотрим замкнутый кусочно-гладкий контур $\gamma\subset G$.
+
+По формуле Грина
+\[
+\oint\limits_\gamma \omega
+=
+\iint\limits_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy
+=0
+\]
+
+Здесь $D$ — область, ограниченная простым контуром $\gamma$.
+
+Для произвольного замкнутого контура результат следует из разбиения на простые контуры.
+
+Таким образом,
+\[
+\oint\limits_\gamma \omega=0
+\]
+
+По критерию независимости криволинейного интеграла второго рода от пути форма $\omega$ является точной в $G$.
+
+\end{proofbox}
+
+\begin{example}
+
+Рассмотрим дифференциальную форму
+\[
+\omega=
+\frac{y}{x^2+y^2}\,dx
+-
+\frac{x}{x^2+y^2}\,dy
+\]
+в области
+\[
+G=\mathbb{R}^2\setminus\{(0,0)\}
+\]
+
+Обозначим
+\[
+P=\frac{y}{x^2+y^2},
+\qquad
+Q=-\frac{x}{x^2+y^2}
+\]
+
+Тогда
+\[
+P'_y
+=
+\frac{x^2+y^2-2y^2}{(x^2+y^2)^2}
+=
+\frac{x^2-y^2}{(x^2+y^2)^2}
+\]
+
+Аналогично,
+\[
+Q'_x
+=
+\frac{x^2-y^2}{(x^2+y^2)^2}
+\]
+
+Следовательно,
+\[
+P'_y=Q'_x
+\]
+
+Однако область $G$ не является односвязной.
+
+Рассмотрим замкнутый контур
+\[
+\gamma:\quad x^2+y^2=R^2,\qquad R>0
+\]
+
+Его параметризация:
+\[
+\begin{cases}
+x=R\cos t\\
+y=R\sin t
+\end{cases}
+\qquad t\in[-\pi,\pi]
+\]
+
+Тогда
+\[
+\begin{aligned}
+\oint\limits_\gamma\omega
+&=
+\int_{-\pi}^{\pi}
+\left(
+\frac{R\sin t\cdot(-R\sin t)}{R^2}
+-
+\frac{R\cos t\cdot R\cos t}{R^2}
+\right)\,dt\\
+&=
+-\int_{-\pi}^{\pi}
+(\sin^2t+\cos^2t)\,dt\\
+&=-2\pi
+\end{aligned}
+\]
+
+Таким образом,
+\[
+\oint\limits_\gamma\omega=-2\pi\ne0
+\]
+
+Следовательно, форма $\omega$ не является точной в $G$.
+
+При этом локально можно найти первообразную.
+
+Из условия
+\[
+U'_x=P=\frac{y}{x^2+y^2}
+\]
+получаем
+\[
+U
+=
+\int\frac{y}{x^2+y^2}\,dx
+=
+\arctan\frac{x}{y}+C(y)
+\]
+
+Проверим производную по $y$:
+\[
+U'_y
+=
+-\frac{x}{x^2+y^2}+C'(y)
+\]
+
+Из условия $U'_y=Q$ следует
+\[
+C'(y)=0
+\]
+
+Поэтому на каждой из областей $y>0$ и $y<0$ потенциал имеет вид
+\[
+U(x,y)=\arctan\frac{x}{y}+C
+\]
+
+Однако на всей области
+$\mathbb{R}^2\setminus\{(0,0)\}$
+единого потенциала не существует.
+
+\end{example}
+
+\newpage
+
+\section{Общие сведения о поверхностях в $\mathbb{R}^3$}
+
+\subsection{Параметрическое задание поверхности}
+
+Пусть $D$ — открытое, ограниченное, односвязное множество в $\mathbb{R}^2$.
+
+Обозначим через
+\[
+\overline D=\operatorname{cl}D
+\]
+замыкание множества $D$, являющееся компактом.
+
+Пусть задано непрерывное отображение
+\[
+\vec r:\overline D\longrightarrow\mathbb{R}^3,
+\qquad
+\vec r\in C(\overline D)
+\]
+
+Имеем
+\[
+\vec r(u,v)=
+\begin{pmatrix}
+x(u,v)\\
+y(u,v)\\
+z(u,v)
+\end{pmatrix}
+\]
+
+\begin{definition}
+\textbf{Поверхностью} $\Sigma$, заданной отображением $\vec r$, называется образ множества $\overline D$:
+\[
+\Sigma=\vec r(\overline D)
+\]
+
+Поверхность называется \textbf{простой}, если отображение
+\[
+\vec r:\overline D\longrightarrow\Sigma
+\]
+является биекцией.
+
+Поверхность называется \textbf{гладкой}, если
+\[
+\vec r\in C^1(\overline D),
+\qquad
+\operatorname{rank}\vec r'=2
+\]
+\end{definition}
+
+\subsection{Примеры поверхностей}
+
+\begin{example}
+
+1) \textbf{График функции двух переменных}
+
+Пусть поверхность задана уравнением
+\[
+z=z(x,y),\qquad (x,y)\in\overline D
+\]
+
+Её параметризация:
+\[
+\vec r(x,y)=
+\begin{pmatrix}
+x\\
+y\\
+z(x,y)
+\end{pmatrix}
+\]
+
+Матрица производных имеет вид
+\[
+\vec r'=
+\begin{pmatrix}
+1&0\\
+0&1\\
+z'_x&z'_y
+\end{pmatrix}
+\]
+
+Если $z\in C^1(\overline D)$, то
+\[
+\operatorname{rank}\vec r'=2
+\]
+и поверхность является гладкой.
+
+2) \textbf{Плоскость $z=0$}
+
+Пусть
+\[
+z=0,\qquad (x,y)\in\overline D
+\]
+
+Тогда
+\[
+\vec r(x,y)=
+\begin{pmatrix}
+x\\
+y\\
+0
+\end{pmatrix}
+\]
+
+Матрица производных:
+\[
+\vec r'=
+\begin{pmatrix}
+1&0\\
+0&1\\
+0&0
+\end{pmatrix}
+\]
+
+Следовательно,
+\[
+\operatorname{rank}\vec r'=2
+\]
+
+Таким образом, плоскость является гладкой поверхностью.
+
+3) \textbf{Сфера}
+
+Рассмотрим единичную сферу
+\[
+x^2+y^2+z^2=1
+\]
+
+Её можно параметризовать следующим образом:
+\[
+\begin{cases}
+x=\cos\varphi\sin\theta\\
+y=\sin\varphi\sin\theta\\
+z=\cos\theta
+\end{cases}
+\]
+
+где
+\[
+\begin{cases}
+\varphi\in[0,2\pi)\\
+\theta\in[0,\pi]
+\end{cases}
+\]
+
+В частности,
+\[
+z=\cos\theta
+\]
+изменяется от $1$ до $-1$.
+
+Если рассматривать сферу как график функции, то
+\[
+z=\pm\sqrt{1-x^2-y^2},
+\qquad
+(x,y)\in\overline{B_1(0)}
+\]
+
+Для верхней полусферы:
+\[
+z=\sqrt{1-x^2-y^2}
+\]
+
+Тогда
+\[
+z'_x=-\frac{x}{\sqrt{1-x^2-y^2}},
+\qquad
+z'_y=-\frac{y}{\sqrt{1-x^2-y^2}}
+\]
+
+На окружности
+\[
+x^2+y^2=1
+\]
+данные производные не существуют.
+
+Аналогично для нижней полусферы
+\[
+z=-\sqrt{1-x^2-y^2}
+\]
+производные существуют при $x^2+y^2<1$, но не существуют на граничной окружности.
+
+\end{example}
+
+\subsection{Почти гладкие поверхности}
+
+\begin{definition}
+Поверхность $\Sigma$, заданная отображением
+\[
+\vec r:\overline D\longrightarrow\mathbb{R}^3
+\]
+называется \textbf{почти гладкой}, если существует множество
+$G\subset\overline D$, такое что
+\[
+\vec r\in C^1(G),
+\qquad
+\operatorname{rank}\vec r'=2
+\quad\text{на }G
+\]
+и
+\[
+\lambda_2(\overline D\setminus G)=0
+\]
+
+То есть поверхность гладкая всюду, за исключением множества параметров двумерной меры нуль.
+\end{definition}
+
+Рассмотрим частные производные параметризации:
+\[
+\vec r'_u=
+\begin{pmatrix}
+x'_u\\
+y'_u\\
+z'_u
+\end{pmatrix},
+\qquad
+\vec r'_v=
+\begin{pmatrix}
+x'_v\\
+y'_v\\
+z'_v
+\end{pmatrix}
+\]
+
+Эти векторы задают касательные направления к поверхности.
+
+Определим вектор
+\[
+\vec N=\vec r'_u\times\vec r'_v
+=
+[\vec r'_u,\vec r'_v]
+\]
+
+\subsection{Векторное произведение}
+
+\begin{definition}
+\textbf{Векторным произведением} векторов $\vec a$ и $\vec b$ называется вектор
+\[
+\vec c=\vec a\times\vec b=[\vec a,\vec b]
+\]
+удовлетворяющий следующим условиям:
+
+1) $\vec c$ перпендикулярен обоим векторам:
+\[
+\vec c\perp\vec a,
+\qquad
+\vec c\perp\vec b
+\]
+
+2) Длина вектора $\vec c$ равна
+\[
+|\vec c|=|\vec a|\,|\vec b|\sin\alpha
+\]
+где $\alpha$ — угол между $\vec a$ и $\vec b$.
+
+Эта величина равна площади параллелограмма, построенного на векторах $\vec a$ и $\vec b$:
+\[
+|\vec c|=S_{\text{пар}}
+\]
+
+3) Тройка векторов $\vec a,\vec b,\vec c$ является правой.
+
+Это означает, что при вращении правого винта от $\vec a$ к $\vec b$ он движется в направлении $\vec c$.
+\end{definition}
+
+\begin{props}{векторного произведения}
+
+1) \textbf{Антикоммутативность}
+\[
+\vec a\times\vec b
+=
+-\vec b\times\vec a
+\]
+
+2) \textbf{Вычисление через определитель}
+
+Пусть
+\[
+\vec a=(a_1,a_2,a_3),
+\qquad
+\vec b=(b_1,b_2,b_3)
+\]
+
+Тогда
+\[
+\vec a\times\vec b=
+\begin{vmatrix}
+\vec i&\vec j&\vec k\\
+a_1&a_2&a_3\\
+b_1&b_2&b_3
+\end{vmatrix}
+\]
+
+\end{props}
+
+\subsection{Нормальный вектор поверхности}
+
+Пусть поверхность $\Sigma$ задана параметризацией
+\[
+\vec r:\overline D\longrightarrow\mathbb{R}^3,
+\qquad
+\vec r\in C^1(D)
+\]
+и
+\[
+\operatorname{rank}\vec r'=2
+\]
+
+Матрица производных:
+\[
+\vec r'=
+\begin{pmatrix}
+x'_u&x'_v\\
+y'_u&y'_v\\
+z'_u&z'_v
+\end{pmatrix}
+\]
+
+Её столбцами являются векторы
+\[
+\vec r'_u=
+\begin{pmatrix}
+x'_u\\
+y'_u\\
+z'_u
+\end{pmatrix},
+\qquad
+\vec r'_v=
+\begin{pmatrix}
+x'_v\\
+y'_v\\
+z'_v
+\end{pmatrix}
+\]
+
+Рассмотрим вектор
+\[
+\vec N=[\vec r'_u,\vec r'_v]
+\]
+
+\begin{props}{нормального вектора поверхности}
+
+1) Вектор $\vec N$ отличен от нуля:
+\[
+\vec N\ne\vec 0
+\]
+
+2) При смене параметризации вектор $\vec N$ либо сохраняет своё направление, либо меняет его на противоположное.
+
+3) Вектор $\vec N$ в каждой точке поверхности перпендикулярен любой гладкой кривой, проходящей через эту точку и лежащей на поверхности.
+
+\end{props}
+
+\begin{proofbox}{свойства 1}
+
+Поскольку
+\[
+\operatorname{rank}\vec r'=2
+\]
+векторы $\vec r'_u$ и $\vec r'_v$ линейно независимы.
+
+Следовательно, они неколлинеарны, поэтому
+\[
+\vec N=
+\vec r'_u\times\vec r'_v\ne\vec 0
+\]
+
+\end{proofbox}
+
+\begin{proofbox}{свойства 2}
+
+Пусть $(u,v)$ и $(s,t)$ — две гладкие регулярные параметризации одной поверхности, связанные заменой параметров
+\[
+\begin{cases}
+u=u(s,t)\\
+v=v(s,t)
+\end{cases}
+\]
+
+Тогда
+\[
+\widetilde{\vec r}(s,t)
+=
+\vec r(u(s,t),v(s,t))
+\]
+
+Поскольку замена параметров регулярна,
+\[
+\det
+\frac{\partial(u,v)}{\partial(s,t)}
+=
+\begin{vmatrix}
+u'_s&u'_t\\
+v'_s&v'_t
+\end{vmatrix}
+\ne0
+\]
+
+По правилу дифференцирования сложной функции
+\[
+\widetilde{\vec r}'_s
+=
+\vec r'_u u'_s+\vec r'_v v'_s
+\]
+\[
+\widetilde{\vec r}'_t
+=
+\vec r'_u u'_t+\vec r'_v v'_t
+\]
+
+Следовательно,
+\[
+\begin{aligned}
+\widetilde{\vec N}
+&=
+[\widetilde{\vec r}'_s,\widetilde{\vec r}'_t]\\
+&=
+[\vec r'_u u'_s+\vec r'_v v'_s,\,
+  \vec r'_u u'_t+\vec r'_v v'_t]\\
+&=
+[\vec r'_u,\vec r'_v]
+(u'_s v'_t-u'_t v'_s)
+\end{aligned}
+\]
+
+Таким образом,
+\[
+\widetilde{\vec N}
+=
+\vec N
+\det\frac{\partial(u,v)}{\partial(s,t)}
+\]
+
+Следовательно,
+\[
+\widetilde{\vec N}=a\vec N,
+\qquad a\ne0
+\]
+
+Если $a>0$, направление нормального вектора сохраняется, а если $a<0$ — меняется на противоположное.
+
+\end{proofbox}
+
+\begin{proofbox}{свойства 3}
+
+Пусть $\gamma$ — гладкая кривая на поверхности $\Sigma$, проходящая через точку $A$.
+
+Её можно задать параметрически:
+\[
+\gamma(t)=
+\begin{pmatrix}
+u(t)\\
+v(t)
+\end{pmatrix}
+\]
+
+Соответствующая пространственная кривая:
+\[
+\vec r(t)=\vec r(u(t),v(t))
+\]
+
+Её касательный вектор:
+\[
+\vec r'_t
+=
+\vec r'_u u'_t+\vec r'_v v'_t
+\]
+
+По определению векторного произведения
+\[
+\vec N\perp\vec r'_u,
+\qquad
+\vec N\perp\vec r'_v
+\]
+
+Следовательно,
+\[
+\vec N\perp\vec r'_t
+\]
+
+Таким образом, $\vec N$ перпендикулярен касательному вектору любой гладкой кривой на поверхности, проходящей через точку $A$.
+
+\end{proofbox}
+
+\subsection{Площадь гладкой поверхности}
+
+Рассмотрим малый прямоугольник в области параметров $D$ со сторонами $du$ и $dv$.
+
+При отображении $\vec r$ его стороны приближённо переходят в векторы
+\[
+\vec r'_u\,du,
+\qquad
+\vec r'_v\,dv
+\]
+
+Площадь соответствующего элементарного параллелограмма:
+\[
+\begin{aligned}
+dS
+&=
+\left|
+\vec r'_u\,du\times\vec r'_v\,dv
+\right|\\
+&=
+\left|
+\vec r'_u\times\vec r'_v
+\right|\,du\,dv\\
+&=
+|\vec N|\,du\,dv
+\end{aligned}
+\]
+
+Введём обозначения:
+\[
+E=|\vec r'_u|^2,
+\qquad
+F=\vec r'_u\cdot\vec r'_v,
+\qquad
+G=|\vec r'_v|^2
+\]
+
+Тогда
+\[
+\begin{aligned}
+|\vec N|^2
+&=
+|\vec r'_u|^2|\vec r'_v|^2\sin^2\alpha\\
+&=
+|\vec r'_u|^2|\vec r'_v|^2
+(1-\cos^2\alpha)\\
+&=
+|\vec r'_u|^2|\vec r'_v|^2
+-(\vec r'_u\cdot\vec r'_v)^2\\
+&=EG-F^2
+\end{aligned}
+\]
+
+Следовательно,
+\[
+|\vec N|=\sqrt{EG-F^2}
+\]
+
+\begin{definition}
+\textbf{Площадью гладкой поверхности} $\Sigma$, заданной регулярной параметризацией $\vec r$, называется величина
+\[
+S_\Sigma
+=
+\iint\limits_D|\vec N|\,du\,dv
+\]
+
+То есть
+\[
+S_\Sigma
+=
+\iint\limits_D
+\sqrt{EG-F^2}\,du\,dv
+\]
+\end{definition}
+
+\subsection{Ориентируемые поверхности}
+
+\begin{definition}
+Поверхность называется \textbf{ориентируемой}, если на ней можно выбрать непрерывное поле единичных нормалей.
+\end{definition}
+
+Для связной ориентируемой поверхности существуют два противоположных непрерывных поля единичных нормалей:
+\[
+\vec n_0
+\qquad\text{и}\qquad
+-\vec n_0
+\]
+
+Выбор одного из этих полей задаёт \textbf{ориентацию поверхности}.
+
+\subsection{Поверхностный интеграл первого рода}
+
+Пусть $\Sigma$ — ориентированная кусочно-гладкая поверхность, заданная параметризацией
+\[
+\vec r:\overline D\longrightarrow\mathbb{R}^3
+\]
+
+Пусть также задана функция
+\[
+f:\Sigma\longrightarrow\mathbb{R},
+\qquad
+f\in C(\Sigma)
+\]
+
+\begin{definition}
+\textbf{Поверхностным интегралом первого рода} функции $f$ по поверхности $\Sigma$ называется интеграл
+\[
+\iint\limits_\Sigma f\,dS
+=
+\iint\limits_D
+f(\vec r(u,v))
+\left|
+\vec r'_u\times\vec r'_v
+\right|\,du\,dv
+\]
+
+С учётом обозначения
+\[
+\vec N=\vec r'_u\times\vec r'_v
+\]
+получаем
+\[
+\iint\limits_\Sigma f\,dS
+=
+\iint\limits_D
+f(\vec r(u,v))|\vec N|\,du\,dv
+\]
+
+Или через коэффициенты $E,F,G$:
+\[
+\iint\limits_\Sigma f\,dS
+=
+\iint\limits_D
+f(\vec r(u,v))
+\sqrt{EG-F^2}\,du\,dv
+\]
+\end{definition}
+
+\newpage
+
+
 
 \end{document}
